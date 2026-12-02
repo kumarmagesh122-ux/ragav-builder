@@ -270,35 +270,40 @@ document.addEventListener('DOMContentLoaded', () => {
       });
     }
 
-    /* 02. Services — 3D Perspective Lift & Stagger */
+    /* 02. Services — Crisp Entrance Without 3D Backdrop-Filter Conflict */
     if (document.getElementById('services')) {
       gsap.from('#services .services-intro [data-reveal]', {
-        y: 28,
-        opacity: 0,
-        stagger: 0.09,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: { trigger: '#services', start: 'top 78%', once: true }
-      });
-
-      gsap.from('#services .svc-glass-card', {
-        y: 42,
-        scale: 0.96,
-        rotationX: 5,
+        y: 24,
         opacity: 0,
         stagger: 0.08,
-        duration: 0.85,
+        duration: 0.72,
         ease: 'power3.out',
-        clearProps: 'transform',
-        scrollTrigger: { trigger: '#services .services-six-grid', start: 'top 82%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#services', start: 'top 86%', once: true }
       });
 
+      const svcCards = gsap.utils.toArray('#services .svc-glass-card');
+      if (svcCards.length) {
+        gsap.from(svcCards, {
+          y: 26,
+          opacity: 0,
+          stagger: 0.06,
+          duration: 0.65,
+          ease: 'power3.out',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '#services .services-six-grid', start: 'top 90%', once: true },
+          onStart: () => svcCards.forEach((el) => el.classList.add('is-entering')),
+          onComplete: () => svcCards.forEach((el) => el.classList.remove('is-entering'))
+        });
+      }
+
       gsap.from('#services .services-final-cta', {
-        y: 30,
+        y: 24,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.72,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#services .services-final-cta', start: 'top 88%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#services .services-final-cta', start: 'top 90%', once: true }
       });
     }
 
@@ -1157,9 +1162,19 @@ document.addEventListener('DOMContentLoaded', () => {
     if (smTopNumber) smTopNumber.textContent = data.topNumber || `${data.number} / 06`;
     if (smTopCategory) smTopCategory.textContent = data.topCategory || '';
     if (smImage) {
-      smImage.src = data.image;
-      smImage.alt = data.title;
       smImage.style.setProperty('--svc-img-y', '0px');
+      smImage.alt = data.title;
+      if (smImage.getAttribute('src') !== data.image) {
+        smImage.classList.add('is-loading');
+        smImage.onload = () => smImage.classList.remove('is-loading');
+        smImage.onerror = () => smImage.classList.remove('is-loading');
+        smImage.src = data.image;
+        if (smImage.complete && smImage.naturalWidth > 0) {
+          smImage.classList.remove('is-loading');
+        }
+      } else {
+        smImage.classList.remove('is-loading');
+      }
     }
     if (smKicker) smKicker.textContent = data.kicker;
     if (smIconChip) smIconChip.innerHTML = `${data.iconSvg}<span>${data.badge}</span>`;
@@ -1258,7 +1273,18 @@ document.addEventListener('DOMContentLoaded', () => {
     );
   }
 
+  const prefetchedServiceImgs = new Set();
+  function warmServiceImage(serviceId) {
+    const rec = SERVICES_DATA[serviceId];
+    if (!rec || !rec.image || prefetchedServiceImgs.has(rec.image)) return;
+    prefetchedServiceImgs.add(rec.image);
+    const loader = new window.Image();
+    loader.src = rec.image;
+  }
+
   document.querySelectorAll('[data-service-id]').forEach((card) => {
+    card.addEventListener('mouseenter', () => warmServiceImage(card.dataset.serviceId), { once: true });
+    card.addEventListener('focus', () => warmServiceImage(card.dataset.serviceId), { once: true });
     card.addEventListener('click', () => openServiceModal(card.dataset.serviceId, card));
     card.addEventListener('keydown', (e) => {
       if (e.key === 'Enter' || e.key === ' ') {
