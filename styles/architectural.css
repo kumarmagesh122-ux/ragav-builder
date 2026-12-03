@@ -169,7 +169,6 @@ button {
   background-size: 72px 72px, 72px 72px, 18px 18px, 18px 18px;
   -webkit-mask-image: radial-gradient(ellipse 92% 86% at 50% 50%, #000 35%, transparent 96%);
   mask-image: radial-gradient(ellipse 92% 86% at 50% 50%, #000 35%, transparent 96%);
-  animation: archGridDrift 54s linear infinite;
 }
 
 .arch-grid-pattern--subtle {
@@ -4571,6 +4570,21 @@ a.rb-ft-contact-item:hover strong {
 
   .process-rail-runner {
     display: none;
+  }
+
+  .arch-ambient-glow,
+  .arch-horizon-line {
+    animation: none;
+    will-change: auto;
+  }
+
+  .glass-card,
+  .about-pillar,
+  .svc-glass-card,
+  .project-card,
+  .services-final-cta {
+    backdrop-filter: blur(12px) saturate(145%);
+    -webkit-backdrop-filter: blur(12px) saturate(145%);
   }
 }
 

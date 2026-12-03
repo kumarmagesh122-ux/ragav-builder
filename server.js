@@ -40,43 +40,57 @@ const server = http.createServer((req, res) => {
   }
 
   fs.stat(filePath, (err, stat) => {
-    if (err || !stat.isFile()) {
+    const resolvedPath =
+      !err && stat.isFile()
+        ? filePath
+        : fs.existsSync(filePath + '.html')
+          ? filePath + '.html'
+          : null;
+
+    if (!resolvedPath) {
+      const notFoundPage = path.join(ROOT_DIR, '404.html');
+      if (fs.existsSync(notFoundPage)) {
+        res.writeHead(404, { 'Content-Type': 'text/html; charset=utf-8' });
+        fs.createReadStream(notFoundPage).pipe(res);
+        return;
+      }
       res.writeHead(404);
       res.end('Not found');
       return;
     }
 
-    const ext = path.extname(filePath).toLowerCase();
+    const activeStat = resolvedPath === filePath ? stat : fs.statSync(resolvedPath);
+    const ext = path.extname(resolvedPath).toLowerCase();
     const contentType = MIME_TYPES[ext] || 'application/octet-stream';
     const range = req.headers.range;
 
     if (range) {
       const parts = range.replace(/bytes=/, '').split('-');
       const start = parseInt(parts[0], 10);
-      const end = parts[1] ? Math.min(parseInt(parts[1], 10), stat.size - 1) : stat.size - 1;
+      const end = parts[1] ? Math.min(parseInt(parts[1], 10), activeStat.size - 1) : activeStat.size - 1;
 
-      if (Number.isNaN(start) || start >= stat.size || end < start) {
-        res.writeHead(416, { 'Content-Range': `bytes */${stat.size}` });
+      if (Number.isNaN(start) || start >= activeStat.size || end < start) {
+        res.writeHead(416, { 'Content-Range': `bytes */${activeStat.size}` });
         res.end();
         return;
       }
 
       res.writeHead(206, {
-        'Content-Range': `bytes ${start}-${end}/${stat.size}`,
+        'Content-Range': `bytes ${start}-${end}/${activeStat.size}`,
         'Accept-Ranges': 'bytes',
         'Content-Length': end - start + 1,
         'Content-Type': contentType
       });
-      fs.createReadStream(filePath, { start, end }).pipe(res);
+      fs.createReadStream(resolvedPath, { start, end }).pipe(res);
       return;
     }
 
     res.writeHead(200, {
       'Accept-Ranges': 'bytes',
-      'Content-Length': stat.size,
+      'Content-Length': activeStat.size,
       'Content-Type': contentType
     });
-    fs.createReadStream(filePath).pipe(res);
+    fs.createReadStream(resolvedPath).pipe(res);
   });
 });
 

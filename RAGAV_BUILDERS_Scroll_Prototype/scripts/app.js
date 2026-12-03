@@ -41,7 +41,10 @@ document.addEventListener('DOMContentLoaded', () => {
   const yearEl = document.getElementById('year');
   if (yearEl) yearEl.textContent = new Date().getFullYear();
 
-  function updateHeaderState() {
+  let headerTicking = false;
+
+  function applyHeaderState() {
+    headerTicking = false;
     const isScrolled = window.scrollY > 36;
     if (siteHeaderWrap) siteHeaderWrap.classList.toggle('scrolled', isScrolled);
     if (siteHeader) siteHeader.classList.toggle('scrolled', isScrolled);
@@ -59,8 +62,14 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
+  function updateHeaderState() {
+    if (headerTicking) return;
+    headerTicking = true;
+    window.requestAnimationFrame(applyHeaderState);
+  }
+
   window.addEventListener('scroll', updateHeaderState, { passive: true });
-  updateHeaderState();
+  applyHeaderState();
 
   let lenisInstance = null;
 
@@ -173,100 +182,67 @@ document.addEventListener('DOMContentLoaded', () => {
     const gsap = window.gsap;
     const mm = gsap.matchMedia();
 
-    /* 00. Hero Pinned Scroll-Synchronized Video & Seamless Exit */
-    if (document.getElementById('hero')) {
-      const registerHeroPin = (pinEnd) => {
-        const heroTl = gsap.timeline({
-          scrollTrigger: {
-            trigger: '#hero',
-            start: 'top top',
-            end: pinEnd,
-            pin: true,
-            pinSpacing: true,
-            scrub: 0.5,
-            anticipatePin: 1,
-            invalidateOnRefresh: true,
-            onUpdate: (self) => {
-              if (
-                window.__rbHeroVideoCtrl &&
-                typeof window.__rbHeroVideoCtrl.setTargetProgress === 'function'
-              ) {
-                window.__rbHeroVideoCtrl.setTargetProgress(self.progress);
-              }
-            },
-            onLeaveBack: () => {
-              if (
-                window.__rbHeroVideoCtrl &&
-                typeof window.__rbHeroVideoCtrl.setTargetProgress === 'function'
-              ) {
-                window.__rbHeroVideoCtrl.setTargetProgress(0);
-              }
-            }
-          }
-        });
-
-        heroTl
-          .to('.rb-hero__stage', { scale: 1.18, ease: 'none', duration: 1 }, 0)
-          .to('.rb-hero__controls-dock', { y: -48, opacity: 0, ease: 'power1.in', duration: 0.57 }, 0.08)
-          .to('.rb-hero__copy', { y: -84, opacity: 0, ease: 'power1.in', duration: 0.75 }, 0.15)
-          .to('.rb-hero__transition-vignette', { opacity: 0.62, ease: 'none', duration: 0.45 }, 0.55);
+    /* 00. Shared Scroll-Synchronized Video Across Hero + About (top top -> bottom bottom) */
+    const openingEl = document.getElementById('openingCinema') || document.getElementById('hero');
+    if (openingEl) {
+      const pushHeroProgress = (val) => {
+        if (
+          window.__rbHeroVideoCtrl &&
+          typeof window.__rbHeroVideoCtrl.setTargetProgress === 'function'
+        ) {
+          window.__rbHeroVideoCtrl.setTargetProgress(val);
+        }
       };
 
-      mm.add('(min-width: 769px)', () => {
-        registerHeroPin('+=135%');
+      const openingTl = gsap.timeline({
+        scrollTrigger: {
+          trigger: openingEl,
+          start: 'top top',
+          end: 'bottom bottom',
+          scrub: 0.08,
+          invalidateOnRefresh: true,
+          onUpdate: (self) => pushHeroProgress(self.progress),
+          onLeave: () => pushHeroProgress(1),
+          onLeaveBack: () => pushHeroProgress(0)
+        }
       });
 
-      mm.add('(max-width: 768px)', () => {
-        registerHeroPin('+=85%');
-      });
+      /* Keep Hero solid through initial scroll, soften as About enters, deepen vignette at final transition */
+      openingTl
+        .to('.rb-hero__stage', { scale: 1.04, ease: 'none', duration: 1 }, 0)
+        .to('.rb-hero__controls-dock', { y: -22, opacity: 0, ease: 'power1.inOut', duration: 0.18 }, 0.24)
+        .to('.rb-hero__copy', { y: -28, opacity: 0.1, ease: 'power1.inOut', duration: 0.2 }, 0.26)
+        .to('.rb-hero__transition-vignette', { opacity: 0.42, ease: 'none', duration: 0.22 }, 0.78);
     }
 
-    /* 01. About — Full-Bleed Mask Expansion & Camera Scrub */
+    /* 01. About — Entrance Choreography Over Live Video Stage */
     if (document.getElementById('about')) {
       gsap.from('#about .about-split > div:first-child', {
-        x: -36,
+        x: -28,
         opacity: 0,
-        duration: 0.85,
+        duration: 0.78,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#about', start: 'top 78%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#about', start: 'top 82%', once: true }
       });
 
       gsap.from('#about .about-studio-pill-wrap', {
-        y: 22,
+        y: 18,
         opacity: 0,
-        duration: 0.85,
+        duration: 0.78,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#about', start: 'top 76%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#about', start: 'top 80%', once: true }
       });
 
-      gsap.fromTo(
-        '#about .about-cinema-stage',
-        { clipPath: 'inset(10% 6% 0% 6% round 28px)' },
-        {
-          clipPath: 'inset(0% 0% 0% 0% round 0px)',
-          ease: 'none',
-          scrollTrigger: { trigger: '#about', start: 'top 98%', end: 'top 22%', scrub: 0.6 }
-        }
-      );
-
-      gsap.fromTo(
-        '#about .about-cinema-img',
-        { scale: 1.12, yPercent: -4 },
-        {
-          scale: 1.0,
-          yPercent: 5,
-          ease: 'none',
-          scrollTrigger: { trigger: '#about', start: 'top bottom', end: 'bottom top', scrub: true }
-        }
-      );
-
       gsap.from('#about .about-pillar', {
-        y: 34,
+        y: 28,
         opacity: 0,
-        stagger: 0.12,
-        duration: 0.75,
+        stagger: 0.1,
+        duration: 0.7,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#about .about-pillars', start: 'top 86%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#about .about-pillars', start: 'top 88%', once: true }
       });
     }
 
@@ -365,21 +341,22 @@ document.addEventListener('DOMContentLoaded', () => {
     /* 04. Process — Sequential Construction Storyboard */
     if (document.getElementById('process')) {
       gsap.from('#process .section-header-row', {
-        y: 26,
+        y: 22,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.72,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#process', start: 'top 80%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#process', start: 'top 84%', once: true }
       });
 
       gsap.from('#process .process-stage', {
-        y: 34,
-        scale: 0.97,
+        y: 26,
         opacity: 0,
-        stagger: 0.14,
-        duration: 0.8,
+        stagger: 0.1,
+        duration: 0.72,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#process .process-timeline-track', start: 'top 82%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#process .process-timeline-track', start: 'top 86%', once: true }
       });
     }
 
@@ -388,61 +365,64 @@ document.addEventListener('DOMContentLoaded', () => {
       mm.add('(min-width: 961px)', () => {
         gsap.fromTo(
           '#why-us .why-media',
-          { y: 24 },
-          { y: -24, ease: 'none', scrollTrigger: { trigger: '#why-us', start: 'top bottom', end: 'bottom top', scrub: 0.7 } }
+          { y: 20 },
+          { y: -20, ease: 'none', scrollTrigger: { trigger: '#why-us', start: 'top bottom', end: 'bottom top', scrub: 0.6 } }
         );
       });
 
       gsap.from('#why-us .why-row', {
-        x: 24,
-        y: 20,
+        y: 18,
         opacity: 0,
-        stagger: 0.09,
-        duration: 0.75,
+        stagger: 0.08,
+        duration: 0.68,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#why-us .why-list', start: 'top 84%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#why-us .why-list', start: 'top 86%', once: true }
       });
     }
 
     if (document.getElementById('faq')) {
       gsap.from('#faq .faq-item', {
-        y: 20,
+        y: 16,
         opacity: 0,
-        stagger: 0.07,
-        duration: 0.65,
+        stagger: 0.06,
+        duration: 0.6,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#faq .faq-list', start: 'top 84%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#faq .faq-list', start: 'top 86%', once: true }
       });
     }
 
     /* 06. Contact & Curtain Footer Finale */
     if (document.getElementById('contact')) {
       gsap.from('#contact .contact-split > div:first-child', {
-        x: -24,
+        y: 20,
         opacity: 0,
-        duration: 0.8,
+        duration: 0.72,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#contact', start: 'top 84%', once: true }
       });
       gsap.from('#contact .contact-form', {
-        x: 24,
-        scale: 0.97,
+        y: 22,
         opacity: 0,
-        duration: 0.85,
+        duration: 0.75,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#contact', start: 'top 80%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#contact', start: 'top 84%', once: true }
       });
     }
 
     if (document.getElementById('footer')) {
       /* Section A: Left Editorial Split Stagger & Villa Dusk Reveal */
       gsap.from('#footer .rb-ft-closing-content > *', {
-        y: 20,
+        y: 18,
         opacity: 0,
-        stagger: 0.08,
-        duration: 0.78,
+        stagger: 0.07,
+        duration: 0.72,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#footer .rb-ft-closing', start: 'top 86%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#footer .rb-ft-closing', start: 'top 88%', once: true }
       });
 
       mm.add('(min-width: 961px)', () => {
@@ -465,22 +445,24 @@ document.addEventListener('DOMContentLoaded', () => {
 
       /* Section B: Four-Column Directory Stagger */
       gsap.from('#footer .rb-ft-col', {
-        y: 18,
+        y: 16,
         opacity: 0,
-        stagger: 0.08,
-        duration: 0.72,
+        stagger: 0.07,
+        duration: 0.68,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#footer .rb-ft-main', start: 'top 86%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#footer .rb-ft-main', start: 'top 88%', once: true }
       });
 
       /* Section C: Bottom Champagne Hairline & Copyright Strip */
       gsap.from('#footer .rb-ft-bottom', {
         y: 10,
         opacity: 0,
-        duration: 0.6,
-        delay: 0.1,
+        duration: 0.58,
+        delay: 0.08,
         ease: 'power3.out',
-        scrollTrigger: { trigger: '#footer .rb-ft-main', start: 'top 82%', once: true }
+        clearProps: 'transform,opacity',
+        scrollTrigger: { trigger: '#footer .rb-ft-main', start: 'top 84%', once: true }
       });
     }
 
@@ -512,6 +494,30 @@ document.addEventListener('DOMContentLoaded', () => {
       revealNodes.forEach((el) => revealObs.observe(el));
     } else {
       revealNodes.forEach((el) => el.classList.add('is-visible'));
+    }
+
+    const heroFallbackEl = document.getElementById('openingCinema') || document.getElementById('hero');
+    if (heroFallbackEl && !prefersReducedMotion) {
+      let heroFallbackTicking = false;
+      window.addEventListener(
+        'scroll',
+        () => {
+          if (heroFallbackTicking) return;
+          heroFallbackTicking = true;
+          window.requestAnimationFrame(() => {
+            if (window.__rbHeroVideoCtrl && typeof window.__rbHeroVideoCtrl.setTargetProgress === 'function') {
+              const scrollSpan = Math.max(1, heroFallbackEl.offsetHeight - window.innerHeight);
+              const progress = Math.max(
+                0,
+                Math.min(1, -heroFallbackEl.getBoundingClientRect().top / scrollSpan)
+              );
+              window.__rbHeroVideoCtrl.setTargetProgress(progress);
+            }
+            heroFallbackTicking = false;
+          });
+        },
+        { passive: true }
+      );
     }
 
     const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
@@ -587,8 +593,28 @@ document.addEventListener('DOMContentLoaded', () => {
     );
 
     let lastFrameTime = performance.now();
+    let trainRafId = null;
+    let isTrainVisible = !('IntersectionObserver' in window);
+    let isProcessVisible = !('IntersectionObserver' in window);
+
+    function startTrainRaf() {
+      if (trainRafId === null && (isTrainVisible || isProcessVisible)) {
+        lastFrameTime = performance.now();
+        trainRafId = window.requestAnimationFrame(tickTrainMotion);
+      }
+    }
+
+    function stopTrainRaf() {
+      if (trainRafId !== null) {
+        window.cancelAnimationFrame(trainRafId);
+        trainRafId = null;
+      }
+    }
 
     function tickTrainMotion(now) {
+      trainRafId = null;
+      if (!(isTrainVisible || isProcessVisible)) return;
+
       const dt = Math.min(0.05, Math.max(0.001, (now - lastFrameTime) / 1000));
       lastFrameTime = now;
 
@@ -598,24 +624,26 @@ document.addEventListener('DOMContentLoaded', () => {
       hoverScale += (hoverTarget - hoverScale) * Math.min(1, dt * 7);
       const leanDeg = Math.max(-1.1, Math.min(1.1, scrollImpulse * -0.0024));
 
-      trackStates.forEach((st) => {
-        if (!st.loopWidth) st.loopWidth = st.el.scrollWidth / 2;
-        if (!st.loopWidth) return;
+      if (isTrainVisible) {
+        trackStates.forEach((st) => {
+          if (!st.loopWidth) st.loopWidth = st.el.scrollWidth / 2;
+          if (!st.loopWidth) return;
 
-        const basePxPerSec = (st.speed < 0 ? 30 : 21) * hoverScale;
-        const boostPxPerSec = scrollImpulse * Math.abs(st.speed);
-        const dir = st.speed < 0 ? -1 : 1;
+          const basePxPerSec = (st.speed < 0 ? 30 : 21) * hoverScale;
+          const boostPxPerSec = scrollImpulse * Math.abs(st.speed);
+          const dir = st.speed < 0 ? -1 : 1;
 
-        st.offset += (basePxPerSec + boostPxPerSec) * dir * dt;
+          st.offset += (basePxPerSec + boostPxPerSec) * dir * dt;
 
-        while (st.offset <= -st.loopWidth) st.offset += st.loopWidth;
-        while (st.offset > 0) st.offset -= st.loopWidth;
+          while (st.offset <= -st.loopWidth) st.offset += st.loopWidth;
+          while (st.offset > 0) st.offset -= st.loopWidth;
 
-        st.el.style.setProperty('--train-skew', `${(leanDeg * dir).toFixed(3)}deg`);
-        st.el.style.transform = `translate3d(${st.offset.toFixed(2)}px, 0, 0) skewX(${(leanDeg * dir).toFixed(3)}deg)`;
-      });
+          st.el.style.setProperty('--train-skew', `${(leanDeg * dir).toFixed(3)}deg`);
+          st.el.style.transform = `translate3d(${st.offset.toFixed(2)}px, 0, 0) skewX(${(leanDeg * dir).toFixed(3)}deg)`;
+        });
+      }
 
-      if (processSectionEl && processRailRunner) {
+      if (isProcessVisible && processSectionEl && processRailRunner) {
         const rect = processSectionEl.getBoundingClientRect();
         const vh = window.innerHeight || 800;
         const rawProgress = (vh * 0.72 - rect.top) / (rect.height * 0.78);
@@ -623,10 +651,28 @@ document.addEventListener('DOMContentLoaded', () => {
         processRailRunner.style.left = `calc(42px + ${clamped.toFixed(4)} * (100% - 152px))`;
       }
 
-      window.requestAnimationFrame(tickTrainMotion);
+      if (isTrainVisible || isProcessVisible) {
+        trainRafId = window.requestAnimationFrame(tickTrainMotion);
+      }
     }
 
-    window.requestAnimationFrame(tickTrainMotion);
+    if ('IntersectionObserver' in window) {
+      const bandObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.target === trainBandEl) isTrainVisible = entry.isIntersecting;
+            if (entry.target === processSectionEl) isProcessVisible = entry.isIntersecting;
+          });
+          if (isTrainVisible || isProcessVisible) startTrainRaf();
+          else stopTrainRaf();
+        },
+        { rootMargin: '240px 0px' }
+      );
+      if (trainBandEl) bandObserver.observe(trainBandEl);
+      if (processSectionEl) bandObserver.observe(processSectionEl);
+    } else {
+      startTrainRaf();
+    }
   }
 
   /* ========================================================================
@@ -1149,6 +1195,16 @@ document.addEventListener('DOMContentLoaded', () => {
   const smEnquireBtn = document.getElementById('smEnquireBtn');
   const smContactBtn = document.getElementById('smContactBtn');
   const smEstimateBtn = document.getElementById('smEstimateBtn');
+  const smFullPageLink = document.getElementById('smFullPageLink');
+
+  const SERVICE_PAGE_URLS = {
+    'land-visit': '/services/land-visit-site-inspection',
+    'vastu-planning': '/services/vastu-architectural-design',
+    '3d-elevation': '/services/3d-elevation-visualization',
+    'building-construction': '/services/turnkey-house-construction',
+    'interior-design': '/services/interior-design',
+    'waterproofing': '/services/waterproofing-solutions'
+  };
 
   let activeServiceRecord = null;
   let lastServiceTriggerEl = null;
@@ -1158,6 +1214,9 @@ document.addEventListener('DOMContentLoaded', () => {
     if (!data || !serviceModal) return;
     activeServiceRecord = data;
     lastServiceTriggerEl = triggerEl || document.activeElement;
+    if (smFullPageLink && SERVICE_PAGE_URLS[serviceId]) {
+      smFullPageLink.href = SERVICE_PAGE_URLS[serviceId];
+    }
 
     if (smTopNumber) smTopNumber.textContent = data.topNumber || `${data.number} / 06`;
     if (smTopCategory) smTopCategory.textContent = data.topCategory || '';
@@ -1782,6 +1841,21 @@ document.addEventListener('DOMContentLoaded', () => {
   const enquirySubmitBtn = document.getElementById('enquirySubmitBtn');
   const enquirySubmitText = document.getElementById('enquirySubmitText');
   const enquiryStatus = document.getElementById('enquiryStatus');
+
+  try {
+    const preselectedService = new URLSearchParams(window.location.search).get('service');
+    const prefillSelect = document.getElementById('service');
+    if (preselectedService && prefillSelect) {
+      const matchedOpt = Array.from(prefillSelect.options).find(
+        (opt) => opt.value.toLowerCase() === preselectedService.trim().toLowerCase()
+      );
+      if (matchedOpt) {
+        prefillSelect.value = matchedOpt.value;
+      }
+    }
+  } catch (err) {
+    /* ignore malformed query parameters */
+  }
 
   function showEnquiryStatus(type, messageHtml) {
     if (!enquiryStatus) return;
