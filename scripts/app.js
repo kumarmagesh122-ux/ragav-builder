@@ -9,7 +9,7 @@ const RB_LOGO_DATA_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponen
 window.handleLogoError = function handleLogoError(img) {
   if (!img) return;
   const fallbacks = [
-    'assets/ragav-builders-chrome-logo.png',
+    'assets/ragav-builders-chrome-logo.webp',
     'images/ragav-builders-logo.png',
     'assets/ragav-builders-logo.svg',
     RB_LOGO_DATA_URI
@@ -682,7 +682,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'villa-architecture': {
       kicker: 'VILLA ARCHITECTURE · TURNKEY CONSTRUCTION',
       title: 'Contemporary Villa Architecture',
-      image: 'assets/project-villa-krishnagiri.jpg',
+      image: 'assets/villa-construction-krishnagiri.webp',
       summary:
         'Custom multi-level residential villa design and turnkey structural execution uniting Vastu-compliant room zoning, cantilevered glass balconies, natural stone cladding, and 5-step terrace waterproofing.',
       highlights: [
@@ -697,7 +697,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'duplex-design': {
       kicker: 'DUPLEX PROJECTS · 3D ELEVATION & EXECUTION',
       title: 'Modern Duplex Residences',
-      image: 'assets/project-duplex-hosur.jpg',
+      image: 'assets/duplex-house-elevation-krishnagiri.webp',
       summary:
         'Clean architectural concrete and warm timber duplex elevations engineered for double-height daylight, cross-ventilation, and streamlined DTCP / municipal plan sanctions.',
       highlights: [
@@ -712,7 +712,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'luxury-interiors': {
       kicker: 'LUXURY INTERIORS · TURNKEY FINISHING',
       title: 'Bespoke Interior Architecture',
-      image: 'assets/project-interior-luxury.jpg',
+      image: 'assets/luxury-home-interior-design.webp',
       summary:
         'Warm travertine flooring, walnut cabinetry, multi-tier false ceilings with indirect cove LED lighting, modular kitchens, and custom wardrobes crafted for daily comfort.',
       highlights: [
@@ -727,7 +727,7 @@ document.addEventListener('DOMContentLoaded', () => {
     'completed-construction': {
       kicker: 'STRUCTURAL & WATERPROOFING CRAFT',
       title: 'Completed Construction & Waterproofing',
-      image: 'assets/process-waterproofing-terrace.jpg',
+      image: 'assets/completed-terrace-waterproofing-krishnagiri.webp',
       summary:
         'End-to-end civil construction fortified with our 5-phase scientific moisture shield across terraces, sunken slabs, and exterior walls—backed by a written 10-year waterproofing warranty.',
       highlights: [
@@ -810,7 +810,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Land Visit & Site Inspection',
       clientQuote: '"Every great project begins with understanding the land."',
       selectValue: 'Land Visit & Site Inspection',
-      image: 'assets/service-land-survey.jpg',
+      image: 'assets/land-inspection-krishnagiri.webp',
       iconSvg:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
       description:
@@ -872,7 +872,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Vastu Planning & Architectural Design',
       clientQuote: '"Thoughtful planning creates spaces that feel right."',
       selectValue: 'Vastu Planning & Architectural Design',
-      image: 'assets/process-planning-studio.jpg',
+      image: 'assets/vastu-house-planning.webp',
       iconSvg:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.5 16.5"/><path d="m12 3 6 16.5"/><path d="M7.5 14h9"/><circle cx="12" cy="5" r="2"/></svg>',
       description:
@@ -934,7 +934,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: '3D Elevation & Visualization',
       clientQuote: '"See your vision take shape before construction begins."',
       selectValue: '3D Elevation & Visualization',
-      image: 'assets/service-3d-elevation.jpg',
+      image: 'assets/modern-house-elevation-krishnagiri.webp',
       iconSvg:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 10 5-10 5-10-5Z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/></svg>',
       description:
@@ -996,7 +996,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Turnkey House Construction',
       clientQuote: '"From planning to completion, every detail matters."',
       selectValue: 'Building Construction',
-      image: 'assets/process-construction-rcc.jpg',
+      image: 'assets/house-construction-krishnagiri.webp',
       iconSvg:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>',
       description:
@@ -1058,7 +1058,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Interior Design & Execution',
       clientQuote: '"Interiors designed around the way you live."',
       selectValue: 'Interior Design & Execution',
-      image: 'assets/project-interior-luxury.jpg',
+      image: 'assets/luxury-home-interior-design.webp',
       iconSvg:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 9V6a2 2 0 0 0-2-2H7a2 2 0 0 0-2 2v3"/><path d="M3 16a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-5a2 2 0 0 0-4 0v2H7v-2a2 2 0 0 0-4 0Z"/><path d="M5 18v2M19 18v2"/></svg>',
       description:
@@ -1120,7 +1120,7 @@ document.addEventListener('DOMContentLoaded', () => {
       title: 'Waterproofing Solutions',
       clientQuote: '"Protecting the spaces you\'ve built for the future."',
       selectValue: 'Waterproofing Solutions',
-      image: 'assets/service-waterproofing-application.jpg',
+      image: 'assets/terrace-waterproofing-work.webp',
       iconSvg:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
       description:
@@ -1980,6 +1980,10 @@ document.addEventListener('DOMContentLoaded', () => {
 
       if (enquirySubmitBtn) enquirySubmitBtn.style.background = '#10b981';
       if (enquirySubmitText) enquirySubmitText.innerHTML = 'Enquiry Dispatched ✓';
+      trackRagavEvent('generate_lead', {
+        event_category: 'enquiry_form',
+        service_requested: serviceVal
+      });
 
       enquiryForm.reset();
 
@@ -1990,6 +1994,65 @@ document.addEventListener('DOMContentLoaded', () => {
         }
         if (enquirySubmitText) enquirySubmitText.innerHTML = 'Submit Project Enquiry →';
       }, 8000);
+    });
+  }
+
+  /* ========================================================================
+     6. ANALYTICS & CONVERSION TRACKING HOOKS (Opt-in via window.RAGAV_GA4_ID)
+     ======================================================================== */
+  window.dataLayer = window.dataLayer || [];
+  function trackRagavEvent(eventName, params) {
+    try {
+      const payload = Object.assign({ event: eventName }, params || {});
+      window.dataLayer.push(payload);
+      if (typeof window.gtag === 'function') {
+        window.gtag('event', eventName, params || {});
+      }
+    } catch (_err) {
+      /* ignore analytics hook guards */
+    }
+  }
+
+  if (typeof window.RAGAV_GA4_ID === 'string' && /^G-[A-Z0-9]+$/i.test(window.RAGAV_GA4_ID.trim())) {
+    const gaId = window.RAGAV_GA4_ID.trim();
+    const gaScript = document.createElement('script');
+    gaScript.async = true;
+    gaScript.src = `https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(gaId)}`;
+    document.head.appendChild(gaScript);
+    window.gtag = function () {
+      window.dataLayer.push(arguments);
+    };
+    window.gtag('js', new Date());
+    window.gtag('config', gaId);
+  }
+
+  document.querySelectorAll('a[href^="tel:"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackRagavEvent('contact_phone_click', {
+        event_category: 'engagement',
+        phone_number: link.getAttribute('href') || ''
+      });
+    });
+  });
+
+  document.querySelectorAll('a[href*="wa.me"]').forEach((link) => {
+    link.addEventListener('click', () => {
+      trackRagavEvent('contact_whatsapp_click', {
+        event_category: 'engagement',
+        link_url: link.getAttribute('href') || ''
+      });
+    });
+  });
+
+  if (downloadEstimateBtn) {
+    downloadEstimateBtn.addEventListener('click', () => {
+      trackRagavEvent('cost_estimator_download', { event_category: 'cost_estimator' });
+    });
+  }
+
+  if (calcRequestQuoteBtn) {
+    calcRequestQuoteBtn.addEventListener('click', () => {
+      trackRagavEvent('cost_estimator_quote_click', { event_category: 'cost_estimator' });
     });
   }
 });

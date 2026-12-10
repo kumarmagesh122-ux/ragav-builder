@@ -31,7 +31,24 @@ function safeResolvePath(reqUrl) {
   return fullPath;
 }
 
+const REDIRECT_MAP = {
+  '/about-us': '/about',
+  '/land-visit': '/services/land-visit-site-inspection',
+  '/vastu-planning': '/services/vastu-architectural-design',
+  '/3d-elevation-design': '/services/3d-elevation-visualization',
+  '/house-construction': '/services/turnkey-house-construction',
+  '/interior-design': '/services/interior-design',
+  '/waterproofing-services': '/services/waterproofing-solutions',
+  '/guides': '/blog'
+};
+
 const server = http.createServer((req, res) => {
+  const rawPath = ((req.url || '/').split('?')[0].split('#')[0]).replace(/\/+$/, '') || '/';
+  if (REDIRECT_MAP[rawPath]) {
+    res.writeHead(308, { Location: REDIRECT_MAP[rawPath] });
+    res.end();
+    return;
+  }
   const filePath = safeResolvePath(req.url);
   if (!filePath) {
     res.writeHead(403);

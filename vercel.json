@@ -1,5 +1,42 @@
 {
   "buildCommand": "echo Ready",
   "outputDirectory": "RAGAV_BUILDERS_Scroll_Prototype",
-  "cleanUrls": true
+  "cleanUrls": true,
+  "trailingSlash": false,
+  "redirects": [
+    { "source": "/about-us", "destination": "/about", "permanent": true },
+    { "source": "/land-visit", "destination": "/services/land-visit-site-inspection", "permanent": true },
+    { "source": "/vastu-planning", "destination": "/services/vastu-architectural-design", "permanent": true },
+    { "source": "/3d-elevation-design", "destination": "/services/3d-elevation-visualization", "permanent": true },
+    { "source": "/house-construction", "destination": "/services/turnkey-house-construction", "permanent": true },
+    { "source": "/interior-design", "destination": "/services/interior-design", "permanent": true },
+    { "source": "/waterproofing-services", "destination": "/services/waterproofing-solutions", "permanent": true },
+    { "source": "/guides", "destination": "/blog", "permanent": true }
+  ],
+  "headers": [
+    {
+      "source": "/assets/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=31536000, immutable" }
+      ]
+    },
+    {
+      "source": "/(styles|scripts)/(.*)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(favicon\\.ico|favicon-.*\\.png|apple-touch-icon\\.png|organization-logo\\.png)",
+      "headers": [
+        { "key": "Cache-Control", "value": "public, max-age=604800, stale-while-revalidate=86400" }
+      ]
+    },
+    {
+      "source": "/(.*)",
+      "headers": [
+        { "key": "X-Content-Type-Options", "value": "nosniff" }
+      ]
+    }
+  ]
 }
