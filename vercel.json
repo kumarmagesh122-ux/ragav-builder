@@ -5,7 +5,8 @@
   "trailingSlash": false,
   "redirects": [
     { "source": "/about-us", "destination": "/about", "permanent": true },
-    { "source": "/land-visit", "destination": "/services/land-visit-site-inspection", "permanent": true },
+    { "source": "/land-visit", "destination": "/services", "permanent": true },
+    { "source": "/services/land-visit-site-inspection", "destination": "/services", "permanent": true },
     { "source": "/vastu-planning", "destination": "/services/vastu-architectural-design", "permanent": true },
     { "source": "/3d-elevation-design", "destination": "/services/3d-elevation-visualization", "permanent": true },
     { "source": "/house-construction", "destination": "/services/turnkey-house-construction", "permanent": true },

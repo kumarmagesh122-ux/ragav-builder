@@ -3,7 +3,7 @@
    Note: Hero video & controls are isolated in scripts/hero.js
    ========================================================================== */
 
-const RB_SVG_SOURCE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 500" width="100%" height="100%"><defs><linearGradient id="chromeBase" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#e2e8f0"/><stop offset="48%" stop-color="#94a3b8"/><stop offset="72%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/></linearGradient><linearGradient id="chromeStroke" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#cbd5e1"/><stop offset="70%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="goldSwoosh" x1="0%" y1="0%" x2="100%" y2="60%"><stop offset="0%" stop-color="#b45309"/><stop offset="25%" stop-color="#f59e0b"/><stop offset="55%" stop-color="#fef08a"/><stop offset="80%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706"/></linearGradient><linearGradient id="goldWindow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#fffbeb"/><stop offset="40%" stop-color="#fbbf24"/><stop offset="85%" stop-color="#d97706"/><stop offset="100%" stop-color="#78350f"/></linearGradient><linearGradient id="goldSpearL" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#d97706" stop-opacity="0.1"/><stop offset="40%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#fef08a"/></linearGradient><linearGradient id="goldSpearR" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#fef08a"/><stop offset="60%" stop-color="#f59e0b"/><stop offset="100%" stop-color="#d97706" stop-opacity="0.1"/></linearGradient><filter id="shadow3D" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.55"/></filter></defs><path d="M 390 185 C 410 110, 480 50, 605 52 C 665 54, 715 75, 718 80 C 710 82, 660 68, 600 68 C 490 68, 425 125, 400 188 Z" fill="url(#goldSwoosh)" filter="url(#shadow3D)"/><g filter="url(#shadow3D)"><path d="M 302 188 L 348 188 L 348 335 L 302 335 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2"/><path d="M 346 188 L 455 188 C 495 188, 510 215, 510 248 C 510 282, 485 305, 442 305 L 346 305 Z M 348 220 L 348 274 L 435 274 C 458 274, 468 262, 468 248 C 468 232, 458 220, 435 220 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2" fill-rule="evenodd"/><path d="M 302 305 L 388 208 L 474 305 L 442 305 L 388 244 L 334 305 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2"/><path d="M 440 305 L 512 216 L 588 305 L 556 305 L 512 252 L 468 305 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2"/><path d="M 518 188 L 650 188 C 695 188, 715 210, 715 240 C 715 264, 698 280, 672 288 C 708 296, 725 318, 725 352 C 725 395, 690 422, 630 422 L 518 422 L 518 376 L 620 376 C 655 376, 674 362, 674 346 C 674 326, 650 312, 615 312 L 565 312 L 565 274 L 625 274 C 655 274, 668 262, 668 244 C 668 226, 652 220, 625 220 L 518 220 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2"/></g><g filter="url(#shadow3D)"><rect x="368" y="278" width="19" height="19" rx="2" fill="url(#goldWindow)" stroke="#78350f" stroke-width="1.2"/><rect x="392" y="278" width="19" height="19" rx="2" fill="url(#goldWindow)" stroke="#78350f" stroke-width="1.2"/><rect x="368" y="302" width="19" height="19" rx="2" fill="url(#goldWindow)" stroke="#78350f" stroke-width="1.2"/><rect x="392" y="302" width="19" height="19" rx="2" fill="url(#goldWindow)" stroke="#78350f" stroke-width="1.2"/></g><path d="M 352 355 C 440 372, 540 365, 608 328 C 598 335, 532 355, 450 350 C 400 348, 368 344, 352 355 Z" fill="url(#goldSwoosh)" filter="url(#shadow3D)"/><g filter="url(#shadow3D)"><text x="500" y="420" font-family="'Cinzel', Georgia, serif" font-size="62" font-weight="800" letter-spacing="5" text-anchor="middle" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="1.2">RAGAV BUILDERS</text></g><g filter="url(#shadow3D)"><polygon points="90,463 178,460 178,466" fill="url(#goldSpearL)"/><text x="500" y="468" font-family="'Cinzel', Georgia, serif" font-size="20" font-weight="700" letter-spacing="6" text-anchor="middle" fill="#cbd5e1">YOUR DREAM OUR EXPERTISE</text><polygon points="910,463 822,460 822,466" fill="url(#goldSpearR)"/></g></svg>`;
+const RB_SVG_SOURCE = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" width="100%" height="100%"><defs><linearGradient id="chromeBase" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="22%" stop-color="#e2e8f0"/><stop offset="48%" stop-color="#94a3b8"/><stop offset="72%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#475569"/></linearGradient><linearGradient id="chromeStroke" x1="0%" y1="0%" x2="100%" y2="80%"><stop offset="0%" stop-color="#ffffff"/><stop offset="40%" stop-color="#cbd5e1"/><stop offset="70%" stop-color="#475569"/><stop offset="100%" stop-color="#1e293b"/></linearGradient><linearGradient id="chromeWindow" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#ffffff"/><stop offset="45%" stop-color="#e2e8f0"/><stop offset="85%" stop-color="#94a3b8"/><stop offset="100%" stop-color="#475569"/></linearGradient><linearGradient id="chromeSpearL" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#64748b" stop-opacity="0.15"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#ffffff"/></linearGradient><linearGradient id="chromeSpearR" x1="0%" y1="50%" x2="100%" y2="50%"><stop offset="0%" stop-color="#ffffff"/><stop offset="50%" stop-color="#cbd5e1"/><stop offset="100%" stop-color="#64748b" stop-opacity="0.15"/></linearGradient><filter id="shadow3D" x="-15%" y="-15%" width="130%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-color="#000000" flood-opacity="0.55"/></filter></defs><g filter="url(#shadow3D)" transform="translate(0, -100)"><path d="M 302 188 L 348 188 L 348 335 L 302 335 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2"/><path d="M 346 188 L 455 188 C 495 188, 510 215, 510 248 C 510 282, 485 305, 442 305 L 346 305 Z M 348 220 L 348 274 L 435 274 C 458 274, 468 262, 468 248 C 468 232, 458 220, 435 220 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2" fill-rule="evenodd"/><path d="M 302 305 L 388 208 L 474 305 L 442 305 L 388 244 L 334 305 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2"/><path d="M 440 305 L 512 216 L 588 305 L 556 305 L 512 252 L 468 305 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2"/><path d="M 518 188 L 650 188 C 695 188, 715 210, 715 240 C 715 264, 698 280, 672 288 C 708 296, 725 318, 725 352 C 725 395, 690 422, 630 422 L 518 422 L 518 376 L 620 376 C 655 376, 674 362, 674 346 C 674 326, 650 312, 615 312 L 565 312 L 565 274 L 625 274 C 655 274, 668 262, 668 244 C 668 226, 652 220, 625 220 L 518 220 Z" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="2"/><rect x="368" y="278" width="19" height="19" rx="2" fill="url(#chromeWindow)" stroke="#334155" stroke-width="1.2"/><rect x="392" y="278" width="19" height="19" rx="2" fill="url(#chromeWindow)" stroke="#334155" stroke-width="1.2"/><rect x="368" y="302" width="19" height="19" rx="2" fill="url(#chromeWindow)" stroke="#334155" stroke-width="1.2"/><rect x="392" y="302" width="19" height="19" rx="2" fill="url(#chromeWindow)" stroke="#334155" stroke-width="1.2"/><text x="500" y="420" font-family="'Cinzel', Georgia, serif" font-size="62" font-weight="800" letter-spacing="5" text-anchor="middle" fill="url(#chromeBase)" stroke="url(#chromeStroke)" stroke-width="1.2">RAGAV BUILDERS</text><polygon points="90,463 178,460 178,466" fill="url(#chromeSpearL)"/><text x="500" y="468" font-family="'Cinzel', Georgia, serif" font-size="20" font-weight="700" letter-spacing="6" text-anchor="middle" fill="#cbd5e1">YOUR DREAM OUR EXPERTISE</text><polygon points="910,463 822,460 822,466" fill="url(#chromeSpearR)"/></g></svg>`;
 const RB_LOGO_DATA_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(RB_SVG_SOURCE);
 
 window.handleLogoError = function handleLogoError(img) {
@@ -683,21 +683,23 @@ document.addEventListener('DOMContentLoaded', () => {
       kicker: 'VILLA ARCHITECTURE · TURNKEY CONSTRUCTION',
       title: 'Contemporary Villa Architecture',
       image: 'assets/villa-construction-krishnagiri.webp',
+      video: '/videos/villa-project.mp4',
       summary:
         'Custom multi-level residential villa design and turnkey structural execution uniting Vastu-compliant room zoning, cantilevered glass balconies, natural stone cladding, and 5-step terrace waterproofing.',
       highlights: [
         '100% Vastu-compliant spatial planning tailored to plot orientation',
         'Fe-550 TMT structural steel & 53-grade cement RCC framing',
         'Natural stone & vertical timber louver facade detailing',
-        '5-step elastomeric terrace waterproofing with 72-hour pond testing'
+        '5-step elastomeric terrace waterproofing with durable joint sealing'
       ],
-      type: 'Luxury Villa',
+      type: 'Residential',
       category: 'Premium'
     },
     'duplex-design': {
       kicker: 'DUPLEX PROJECTS · 3D ELEVATION & EXECUTION',
       title: 'Modern Duplex Residences',
       image: 'assets/duplex-house-elevation-krishnagiri.webp',
+      video: '/videos/duplex-project.mp4',
       summary:
         'Clean architectural concrete and warm timber duplex elevations engineered for double-height daylight, cross-ventilation, and streamlined DTCP / municipal plan sanctions.',
       highlights: [
@@ -706,13 +708,14 @@ document.addEventListener('DOMContentLoaded', () => {
         'Complete building blueprints & municipal approval documentation',
         'Seismic-compliant RCC plinth beams and column tie-grids'
       ],
-      type: 'Duplex House',
+      type: 'Residential',
       category: 'Premium'
     },
     'luxury-interiors': {
       kicker: 'LUXURY INTERIORS · TURNKEY FINISHING',
       title: 'Bespoke Interior Architecture',
       image: 'assets/luxury-home-interior-design.webp',
+      video: '/videos/luxury-interior.mp4',
       summary:
         'Warm travertine flooring, walnut cabinetry, multi-tier false ceilings with indirect cove LED lighting, modular kitchens, and custom wardrobes crafted for daily comfort.',
       highlights: [
@@ -721,22 +724,23 @@ document.addEventListener('DOMContentLoaded', () => {
         'Living, dining, bedroom & traditional pooja room concepts',
         'Coordinated stone, veneer, and exterior/interior color palettes'
       ],
-      type: 'Individual House',
+      type: 'Residential',
       category: 'Premium'
     },
     'completed-construction': {
       kicker: 'STRUCTURAL & WATERPROOFING CRAFT',
       title: 'Completed Construction & Waterproofing',
       image: 'assets/completed-terrace-waterproofing-krishnagiri.webp',
+      video: '/videos/completed-construction.mp4',
       summary:
-        'End-to-end civil construction fortified with our 5-phase scientific moisture shield across terraces, sunken slabs, and exterior walls—backed by a written 10-year waterproofing warranty.',
+        'End-to-end civil construction fortified with our 5-phase scientific moisture shield across terraces, sunken slabs, and exterior walls.',
       highlights: [
         'Deep surface grinding, polymer primer & crack injection',
         'High-tensile elastomeric membrane with angle fillets',
-        'Mandatory 72-hour standing water pond testing prior to handover',
-        'Protective polymer screed coat & 10-year written warranty'
+        'Protective polymer screed layer prior to tiling and handover',
+        'Documented moisture care plan & long-term protection'
       ],
-      type: 'Individual House',
+      type: 'Residential',
       category: 'Standard'
     }
   };
@@ -744,6 +748,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const projectModal = document.getElementById('projectModal');
   const closeProjectModalBtn = document.getElementById('closeProjectModalBtn');
   const pmImage = document.getElementById('pmImage');
+  const pmVideo = document.getElementById('pmVideo');
   const pmKicker = document.getElementById('pmKicker');
   const pmTitle = document.getElementById('pmTitle');
   const pmSummary = document.getElementById('pmSummary');
@@ -757,9 +762,26 @@ document.addEventListener('DOMContentLoaded', () => {
     const data = PORTFOLIO_DATA[id];
     if (!data || !projectModal) return;
     activePortfolioItem = data;
-    if (pmImage) {
-      pmImage.src = data.image;
-      pmImage.alt = data.title;
+    if (pmVideo && data.video && !prefersReducedMotion) {
+      if (pmImage) pmImage.hidden = true;
+      pmVideo.hidden = false;
+      pmVideo.poster = data.image;
+      if (pmVideo.getAttribute('src') !== data.video) {
+        pmVideo.src = data.video;
+      }
+      pmVideo.currentTime = 0;
+      const playPromise = pmVideo.play();
+      if (playPromise && typeof playPromise.catch === 'function') playPromise.catch(() => {});
+    } else {
+      if (pmVideo) {
+        pmVideo.pause();
+        pmVideo.hidden = true;
+      }
+      if (pmImage) {
+        pmImage.hidden = false;
+        pmImage.src = data.image;
+        pmImage.alt = data.title;
+      }
     }
     if (pmKicker) pmKicker.textContent = data.kicker;
     if (pmTitle) pmTitle.textContent = data.title;
@@ -774,6 +796,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function closeProjectModal() {
     if (!projectModal) return;
+    if (pmVideo) {
+      pmVideo.pause();
+      pmVideo.hidden = true;
+    }
+    if (pmImage) pmImage.hidden = false;
     projectModal.classList.remove('active');
     projectModal.setAttribute('aria-hidden', 'true');
     unlockBodyScroll();
@@ -798,76 +825,14 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   /* ========================================================================
-     3B. SIX CORE SERVICES DETAIL PRESENTATION (Centered Monograph View)
+     3B. FIVE CORE SERVICES DETAIL PRESENTATION (Centered Monograph View)
      ======================================================================== */
   const SERVICES_DATA = {
-    'land-visit': {
-      number: '01',
-      topNumber: '01 / 06',
-      topCategory: 'LAND INSPECTION',
-      kicker: '01 / LAND INSPECTION',
-      badge: 'SITE SURVEY',
-      title: 'Land Visit & Site Inspection',
-      clientQuote: '"Every great project begins with understanding the land."',
-      selectValue: 'Land Visit & Site Inspection',
-      image: 'assets/land-inspection-krishnagiri.webp',
-      iconSvg:
-        '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
-      description:
-        'Before architectural planning begins, our civil engineers inspect your site in person to assess plot boundaries, road access and elevation, cardinal orientation, and visible ground conditions so design decisions start on verified site facts.',
-      overviewExtra:
-        'A careful pre-design inspection prevents costly layout revisions later. Our Krishnagiri engineers evaluate plot dimensions, boundary pegs, road frontage, solar path, storm-water drainage, and visible soil behaviour firsthand so your floor plan starts from verified site conditions rather than assumptions.',
-      highlights: [
-        {
-          title: 'Boundary Assessment',
-          detail: 'Physical plot perimeter checks and corner alignment verification against reference dimensions.',
-          iconSvg:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><rect x="7" y="7" width="10" height="10" rx="1"/></svg>'
-        },
-        {
-          title: 'Access & Elevation',
-          detail: 'Evaluation of approach road width, plinth level reference, and surface drainage slope.',
-          iconSvg:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 18h18"/><path d="M5 14l5-6 4 4 5-7"/></svg>'
-        },
-        {
-          title: 'Plot Orientation',
-          detail: 'Compass direction mapping for entry placement, sunlight path, and breeze exposure.',
-          iconSvg:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>'
-        },
-        {
-          title: 'Ground Observations',
-          detail: 'Visible soil character, neighbouring structure clearances, and utility corridor inspection.',
-          iconSvg:
-            '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 20h20"/><path d="M4 16c2-2 4-2 6 0s4 2 6 0 4-2 4-1"/><path d="M12 4v8"/><path d="m9 9 3 3 3-3"/></svg>'
-        }
-      ],
-      deliverables: [
-        { title: 'Engineer-Led Site Walkthrough', detail: 'In-person plot inspection conducted by our Krishnagiri civil engineering team before concept drafting.' },
-        { title: 'Boundary & Diagonal Check', detail: 'On-ground verification of plot frontage, depth, corner pegs, and diagonal squaring against survey records.' },
-        { title: 'Road Level & Access Review', detail: 'Evaluation of approach road width, finished road crown height, plinth level planning, and vehicle entry.' },
-        { title: 'Orientation & Solar Study', detail: 'Cardinal facing confirmation, natural morning daylight path, prevailing breeze direction, and shade context.' },
-        { title: 'Ground & Drainage Check', detail: 'Visual soil condition notes, natural slope observation, rainwater runoff paths, and neighboring plinth context.' },
-        { title: 'Site Assessment Summary', detail: 'Structured pre-design site findings handed over cleanly to guide Vastu zoning and floor plan drafting.' }
-      ],
-      approach: [
-        { step: '01', title: 'Site Walk & Perimeter', detail: 'On-plot measurement of boundaries, corners, and surroundings.' },
-        { step: '02', title: 'Road & Level Check', detail: 'Assessment of approach road level and natural site gradient.' },
-        { step: '03', title: 'Ground & Orientation', detail: 'Compass alignment and visible soil condition observation.' },
-        { step: '04', title: 'Assessment Briefing', detail: 'Clear site findings shared before architectural planning begins.' }
-      ],
-      whyRagav: [
-        { title: 'Krishnagiri Local Insight', detail: 'First-hand familiarity with terrain, road levels, and local setback norms across Krishnagiri.' },
-        { title: 'Engineering-Led Visits', detail: 'Plots are reviewed directly by civil engineers rather than third-party agents.' },
-        { title: 'Grounded Plan Briefs', detail: 'Every floor plan and plinth calculation follows measured site observations.' }
-      ]
-    },
     'vastu-planning': {
-      number: '02',
-      topNumber: '02 / 06',
+      number: '01',
+      topNumber: '01 / 05',
       topCategory: 'ARCHITECTURE',
-      kicker: '02 / ARCHITECTURE',
+      kicker: '01 / ARCHITECTURE',
       badge: 'VASTU & FLOOR PLANS',
       title: 'Vastu Planning & Architectural Design',
       clientQuote: '"Thoughtful planning creates spaces that feel right."',
@@ -926,10 +891,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     '3d-elevation': {
-      number: '03',
-      topNumber: '03 / 06',
+      number: '02',
+      topNumber: '02 / 05',
       topCategory: 'VISUALIZATION',
-      kicker: '03 / VISUALIZATION',
+      kicker: '02 / VISUALIZATION',
       badge: '3D ELEVATION',
       title: '3D Elevation & Visualization',
       clientQuote: '"See your vision take shape before construction begins."',
@@ -988,10 +953,10 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     'building-construction': {
-      number: '04',
-      topNumber: '04 / 06',
+      number: '03',
+      topNumber: '03 / 05',
       topCategory: 'TURNKEY CONSTRUCTION',
-      kicker: '04 / TURNKEY CONSTRUCTION',
+      kicker: '03 / TURNKEY CONSTRUCTION',
       badge: 'TURNKEY BUILD',
       title: 'Turnkey House Construction',
       clientQuote: '"From planning to completion, every detail matters."',
@@ -1000,9 +965,9 @@ document.addEventListener('DOMContentLoaded', () => {
       iconSvg:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><path d="M9 22v-4h6v4"/></svg>',
       description:
-        'Single-point turnkey residential construction uniting pre-build scheduling, structural RCC execution, stage-by-stage site coordination, concealed services, and coordinated final finishing through handover.',
+        'Single-point turnkey residential construction uniting pre-build scheduling, structural RCC execution, stage-by-stage site coordination, protection from wall cracking, and coordinated final finishing through handover.',
       overviewExtra:
-        'From excavation and plinth protection to RCC casting, brickwork, concealed MEP lines, plastering, and final handover, a dedicated engineering workflow coordinates every trade under one roof. Using certified Fe-550 TMT steel, 53-grade cement, and milestone inspections, your home progresses cleanly without guesswork.',
+        'From excavation and plinth protection to RCC casting, brickwork, protection from wall cracking, plastering, and final handover, a dedicated engineering workflow coordinates every trade under one roof. Using certified Fe-550 TMT steel, 53-grade cement, and milestone inspections, your home progresses cleanly without guesswork.',
       highlights: [
         {
           title: 'Construction Planning',
@@ -1034,7 +999,7 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Dedicated Site Supervision', detail: 'Single-point coordination of civil engineers, masons, bar benders, electricians, plumbers, and material deliveries.' },
         { title: 'Certified RCC Structure', detail: 'Reinforced cement concrete framed structure executed with certified Fe-550 TMT bars and 53-grade cement.' },
         { title: 'Milestone Quality Audits', detail: 'Engineer sign-offs at bar bending, shuttering alignment, concrete pouring, and multi-day water curing checkpoints.' },
-        { title: 'Concealed MEP & Plastering', detail: 'Pressure-tested plumbing lines, clean electrical conduit routing, plumb plastering, tiling, and façade finishes.' },
+        { title: 'Wall Crack Protection & Plastering', detail: 'Properly cured brick joints, protection from wall cracking, plumb plastering, tiling, and façade finishes.' },
         { title: 'Handover & Walkthrough', detail: 'Detailed final snag review, site deep clean, keys handover, and completed home documentation upon completion.' }
       ],
       approach: [
@@ -1046,14 +1011,14 @@ document.addEventListener('DOMContentLoaded', () => {
       whyRagav: [
         { title: 'Fe-550 TMT & 53-Grade Cement', detail: 'Structural framing built with verified steel and cement standards.' },
         { title: 'Direct Site Supervision', detail: 'Daily monitoring by RAGAV BUILDERS engineers from footing to roof slab.' },
-        { title: 'Unified Accountability', detail: 'One engineering team coordinates design, civil work, MEP, and finishing.' }
+        { title: 'Unified Accountability', detail: 'One engineering team coordinates design, civil work, protection from wall cracking, and finishing.' }
       ]
     },
     'interior-design': {
-      number: '05',
-      topNumber: '05 / 06',
+      number: '04',
+      topNumber: '04 / 05',
       topCategory: 'INTERIOR DESIGN',
-      kicker: '05 / INTERIORS',
+      kicker: '04 / INTERIORS',
       badge: 'INTERIOR DESIGN',
       title: 'Interior Design & Execution',
       clientQuote: '"Interiors designed around the way you live."',
@@ -1112,11 +1077,11 @@ document.addEventListener('DOMContentLoaded', () => {
       ]
     },
     waterproofing: {
-      number: '06',
-      topNumber: '06 / 06',
+      number: '05',
+      topNumber: '05 / 05',
       topCategory: 'PROTECTION',
-      kicker: '06 / PROTECTION',
-      badge: '10-YEAR CERTIFIED',
+      kicker: '05 / PROTECTION',
+      badge: '5-STEP SHIELD',
       title: 'Waterproofing Solutions',
       clientQuote: '"Protecting the spaces you\'ve built for the future."',
       selectValue: 'Waterproofing Solutions',
@@ -1124,9 +1089,9 @@ document.addEventListener('DOMContentLoaded', () => {
       iconSvg:
         '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>',
       description:
-        'Comprehensive building protection engineered for terraces and wet areas—combining thorough substrate preparation, systematic coating application, and our 10-year certified waterproofing offering subject to company terms and conditions.',
+        'Comprehensive building protection engineered for terraces and wet areas—combining thorough substrate preparation, systematic coating application, and protective screed finishing.',
       overviewExtra:
-        'Leakage begins invisibly at hairline cracks, rainwater outlet collars, parapet coving, and sunken wet slabs before staining ceilings months later. Our systematic treatment combines mechanical surface grinding, joint detailing, multi-coat elastomeric barriers, and a 10-year certified waterproofing offering subject to company terms and conditions.',
+        'Leakage begins invisibly at hairline cracks, rainwater outlet collars, parapet coving, and sunken wet slabs before staining ceilings months later. Our systematic treatment combines mechanical surface grinding, joint detailing, and multi-coat elastomeric barriers.',
       highlights: [
         {
           title: 'Terrace Protection',
@@ -1147,8 +1112,8 @@ document.addEventListener('DOMContentLoaded', () => {
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14.7 6.3 1.4 1.4"/><path d="M4 20h4L18.5 9.5a2.83 2.83 0 0 0-4-4L4 16v4Z"/></svg>'
         },
         {
-          title: '10-Year Certified Offering',
-          detail: '72-hour standing water checks and care guidance under company terms & conditions.',
+          title: 'Screed Finish & Care Plan',
+          detail: 'Protective polymer screed layer and long-term maintenance care guidance prior to handover.',
           iconSvg:
             '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>'
         }
@@ -1159,18 +1124,18 @@ document.addEventListener('DOMContentLoaded', () => {
         { title: 'Mechanical Substrate Prep', detail: 'Concrete grinding, laitance and dust removal, V-groove crack opening, and polymer-modified mortar repair.' },
         { title: 'Joints, Corners & Outlets', detail: 'Reinforced corner fillet coving and perimeter sealing around parapet walls, floor traps, and rainwater downtakes.' },
         { title: 'Elastomeric Membrane Coats', detail: 'Cross-applied penetrating primer and flexible waterproof coatings built for clean film thickness and adhesion.' },
-        { title: 'Certified Care & Protection', detail: 'Practical screed protection, care guidance, and our 10-year certified waterproofing offering per company terms & conditions.' }
+        { title: 'Screed Care & Surface Protection', detail: 'Practical screed protection and maintenance care guidance applied prior to tiling.' }
       ],
       approach: [
         { step: '01', title: 'Substrate Prep', detail: 'Grind loose concrete, open hairline cracks, and clean dust thoroughly.' },
         { step: '02', title: 'Joints & Primer', detail: 'Seal pipe outlets and parapet corners; apply deep bonding primer.' },
         { step: '03', title: 'Multi-Coat Barrier', detail: 'Apply cross-directional elastomeric waterproofing coats cleanly.' },
-        { step: '04', title: 'Test & Care Plan', detail: 'Verify standing water hold and hand over maintenance guidelines.' }
+        { step: '04', title: 'Screed & Care Plan', detail: 'Apply protective screed coat and hand over maintenance guidelines.' }
       ],
       whyRagav: [
         { title: 'Multi-Stage Preparation', detail: 'Systematic grinding and crack sealing ensure membranes bond firmly to concrete.' },
         { title: 'Critical Joint Focus', detail: 'Extra detailing at rain outlets, parapets, and sunken bathroom pipe sleeves.' },
-        { title: '10-Year Certified Offering', detail: 'Backed by RAGAV BUILDERS\' documented terms, conditions, and care guidance.' }
+        { title: 'Documented Protection', detail: 'Multi-coat membrane uniformity and documented site care instructions.' }
       ]
     }
   };
@@ -1198,7 +1163,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const smFullPageLink = document.getElementById('smFullPageLink');
 
   const SERVICE_PAGE_URLS = {
-    'land-visit': '/services/land-visit-site-inspection',
     'vastu-planning': '/services/vastu-architectural-design',
     '3d-elevation': '/services/3d-elevation-visualization',
     'building-construction': '/services/turnkey-house-construction',
@@ -1218,7 +1182,7 @@ document.addEventListener('DOMContentLoaded', () => {
       smFullPageLink.href = SERVICE_PAGE_URLS[serviceId];
     }
 
-    if (smTopNumber) smTopNumber.textContent = data.topNumber || `${data.number} / 06`;
+    if (smTopNumber) smTopNumber.textContent = data.topNumber || `${data.number} / 05`;
     if (smTopCategory) smTopCategory.textContent = data.topCategory || '';
     if (smImage) {
       smImage.style.setProperty('--svc-img-y', '0px');
@@ -1404,7 +1368,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const mobileNavCalcBtn = document.getElementById('mobileNavCalcBtn');
   const closeCalcBtn = document.getElementById('closeCalcBtn');
 
-  const calcAreaInput = document.getElementById('calcAreaInput');
+  const calcLengthInput = document.getElementById('calcLengthInput');
+  const calcBreadthInput = document.getElementById('calcBreadthInput');
+  const calcComputedArea = document.getElementById('calcComputedArea');
   const calcRateInput = document.getElementById('calcRateInput');
   const calcDurationInput = document.getElementById('calcDurationInput');
   const durMinusBtn = document.getElementById('durMinusBtn');
@@ -1428,21 +1394,31 @@ document.addEventListener('DOMContentLoaded', () => {
   const catCards = document.querySelectorAll('.calc-cat-card');
   const quickChips = document.querySelectorAll('.calc-chip');
 
-  let currentType = 'Individual House';
+  const BASE_DURATION_MONTHS = 7;
+  let currentType = 'Residential';
   let currentCategory = 'Standard';
   let typeRateAdj = 0;
-  let baseCategoryRate = 2000;
+  let baseCategoryRate = 2250;
   let userOverrodeDuration = false;
 
   function calculateDuration(area) {
-    if (area <= 800) return 4;
-    if (area <= 1200) return 5;
-    if (area <= 1600) return 6;
-    if (area <= 2200) return 7;
+    if (area <= 2200) return BASE_DURATION_MONTHS;
     if (area <= 3000) return 8;
     if (area <= 4000) return 10;
     if (area <= 6000) return 12;
     return Math.min(24, Math.round(12 + (area - 6000) / 1000));
+  }
+
+  function getDimensionsAndArea() {
+    const length = Math.max(0, parseFloat(calcLengthInput?.value) || 0);
+    const breadth = Math.max(0, parseFloat(calcBreadthInput?.value) || 0);
+    const area = Math.round(length * breadth);
+    return { length, breadth, area };
+  }
+
+  function syncMinusVisibility(duration) {
+    if (!durMinusBtn) return;
+    durMinusBtn.hidden = duration <= BASE_DURATION_MONTHS;
   }
 
   function numberToIndianWords(num) {
@@ -1469,7 +1445,7 @@ document.addEventListener('DOMContentLoaded', () => {
       ['Foundation & Footings', 'PCC, seismic column footings & Fe-550 TMT plinth beams', Math.round(totalWeeks * 0.16) + 1, Math.round(totalWeeks * 0.35)],
       ['RCC Framing', 'RCC columns, lintels, and precision structural brickwork', Math.round(totalWeeks * 0.35) + 1, Math.round(totalWeeks * 0.55)],
       ['Roofing & Plastering', 'Roof slab casting, parapet walls & inner/outer plastering', Math.round(totalWeeks * 0.55) + 1, Math.round(totalWeeks * 0.72)],
-      ['Waterproofing & Services', 'Concealed lines, plumbing & certified 72-hr pond testing', Math.round(totalWeeks * 0.72) + 1, Math.round(totalWeeks * 0.88)],
+      ['Waterproofing & Protection', '5-step elastomeric barriers & protection from wall cracking', Math.round(totalWeeks * 0.72) + 1, Math.round(totalWeeks * 0.88)],
       ['Finishing & Handover', 'Flooring, joinery, painting & traditional key handover', Math.round(totalWeeks * 0.88) + 1, totalWeeks]
     ];
 
@@ -1489,11 +1465,16 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function updateCalculator() {
-    if (!calcAreaInput || !calcRateInput || !calcDurationInput) return;
+    if (!calcLengthInput || !calcBreadthInput || !calcRateInput || !calcDurationInput) return;
 
-    const area = Math.max(0, parseFloat(calcAreaInput.value) || 0);
+    const { length, breadth, area } = getDimensionsAndArea();
     const rate = Math.max(0, parseFloat(calcRateInput.value) || 0);
-    const duration = Math.max(1, parseInt(calcDurationInput.value, 10) || 6);
+    const parsedDur = parseInt(calcDurationInput.value, 10);
+    const duration = Math.max(BASE_DURATION_MONTHS, Number.isFinite(parsedDur) ? parsedDur : BASE_DURATION_MONTHS);
+    if (calcDurationInput.value !== '' && parsedDur < BASE_DURATION_MONTHS) {
+      calcDurationInput.value = BASE_DURATION_MONTHS;
+    }
+    syncMinusVisibility(duration);
     const totalCost = Math.round(area * rate);
 
     const formattedCost = '₹' + totalCost.toLocaleString('en-IN');
@@ -1505,13 +1486,14 @@ document.addEventListener('DOMContentLoaded', () => {
         resultTotalCost.classList.add('is-updating');
       }
     }
+    if (calcComputedArea) calcComputedArea.textContent = area.toLocaleString('en-IN');
     if (resultCostWords) resultCostWords.textContent = numberToIndianWords(totalCost);
     if (resultArea) resultArea.textContent = area.toLocaleString('en-IN') + ' sq. ft.';
     if (resultRate) resultRate.textContent = '₹' + rate.toLocaleString('en-IN') + ' / sq.ft';
     if (resultDuration) resultDuration.textContent = duration + ' Months';
     if (resultSpec) resultSpec.textContent = currentCategory + ' · ' + currentType;
     if (resultFormulaText) {
-      resultFormulaText.textContent = `${area.toLocaleString('en-IN')} sq. ft. × ₹${rate.toLocaleString('en-IN')} = ${formattedCost}`;
+      resultFormulaText.textContent = `${length} × ${breadth} ft (${area.toLocaleString('en-IN')} sq. ft.) × ₹${rate.toLocaleString('en-IN')} = ${formattedCost}`;
     }
     if (timelineDurationLabel) {
       timelineDurationLabel.textContent = `${duration} Months Projected Schedule`;
@@ -1585,7 +1567,7 @@ document.addEventListener('DOMContentLoaded', () => {
           c.classList.toggle('active', match);
           if (match) {
             currentCategory = c.dataset.category;
-            baseCategoryRate = parseFloat(c.dataset.baseRate) || 2000;
+            baseCategoryRate = parseFloat(c.dataset.baseRate) || 2250;
           }
         });
         if (calcRateInput) calcRateInput.value = baseCategoryRate + typeRateAdj;
@@ -1610,22 +1592,32 @@ document.addEventListener('DOMContentLoaded', () => {
     });
   }
 
-  if (calcAreaInput) {
-    calcAreaInput.addEventListener('input', () => {
-      const area = parseFloat(calcAreaInput.value) || 0;
-      if (!userOverrodeDuration && area > 0) calcDurationInput.value = calculateDuration(area);
-      quickChips.forEach((chip) => chip.classList.toggle('active', parseFloat(chip.dataset.area) === area));
-      updateCalculator();
+  const handleDimensionInput = () => {
+    const { length, breadth, area } = getDimensionsAndArea();
+    if (!userOverrodeDuration && area > 0 && calcDurationInput) {
+      calcDurationInput.value = calculateDuration(area);
+    }
+    quickChips.forEach((chip) => {
+      const chipMatch =
+        parseFloat(chip.dataset.length) === length && parseFloat(chip.dataset.breadth) === breadth;
+      chip.classList.toggle('active', chipMatch);
     });
-  }
+    updateCalculator();
+  };
+
+  if (calcLengthInput) calcLengthInput.addEventListener('input', handleDimensionInput);
+  if (calcBreadthInput) calcBreadthInput.addEventListener('input', handleDimensionInput);
 
   quickChips.forEach((chip) => {
     chip.addEventListener('click', () => {
       quickChips.forEach((c) => c.classList.remove('active'));
       chip.classList.add('active');
-      const area = parseFloat(chip.dataset.area);
-      if (calcAreaInput) calcAreaInput.value = area;
-      if (!userOverrodeDuration) calcDurationInput.value = calculateDuration(area);
+      const len = parseFloat(chip.dataset.length) || 30;
+      const brd = parseFloat(chip.dataset.breadth) || 50;
+      const area = len * brd;
+      if (calcLengthInput) calcLengthInput.value = len;
+      if (calcBreadthInput) calcBreadthInput.value = brd;
+      if (!userOverrodeDuration && calcDurationInput) calcDurationInput.value = calculateDuration(area);
       updateCalculator();
     });
   });
@@ -1653,7 +1645,7 @@ document.addEventListener('DOMContentLoaded', () => {
       catCards.forEach((c) => c.classList.remove('active'));
       card.classList.add('active');
       currentCategory = card.dataset.category;
-      baseCategoryRate = parseFloat(card.dataset.baseRate) || 2000;
+      baseCategoryRate = parseFloat(card.dataset.baseRate) || 2250;
       if (calcRateInput) calcRateInput.value = baseCategoryRate + typeRateAdj;
       updateCalculator();
     };
@@ -1670,17 +1662,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (durMinusBtn && calcDurationInput) {
     durMinusBtn.addEventListener('click', () => {
-      const dur = parseInt(calcDurationInput.value, 10) || 6;
-      calcDurationInput.value = Math.max(2, dur - 1);
-      userOverrodeDuration = true;
+      const dur = parseInt(calcDurationInput.value, 10) || BASE_DURATION_MONTHS;
+      const nextDur = Math.max(BASE_DURATION_MONTHS, dur - 1);
+      calcDurationInput.value = nextDur;
+      userOverrodeDuration = nextDur > BASE_DURATION_MONTHS;
       updateCalculator();
     });
   }
 
   if (durPlusBtn && calcDurationInput) {
     durPlusBtn.addEventListener('click', () => {
-      const dur = parseInt(calcDurationInput.value, 10) || 6;
-      calcDurationInput.value = Math.min(48, dur + 1);
+      const dur = parseInt(calcDurationInput.value, 10) || BASE_DURATION_MONTHS;
+      calcDurationInput.value = Math.min(48, Math.max(BASE_DURATION_MONTHS, dur) + 1);
       userOverrodeDuration = true;
       updateCalculator();
     });
@@ -1688,7 +1681,18 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (calcDurationInput) {
     calcDurationInput.addEventListener('input', () => {
-      userOverrodeDuration = true;
+      const raw = parseInt(calcDurationInput.value, 10);
+      if (!Number.isNaN(raw)) {
+        userOverrodeDuration = raw > BASE_DURATION_MONTHS;
+        syncMinusVisibility(Math.max(BASE_DURATION_MONTHS, raw));
+      }
+      updateCalculator();
+    });
+    calcDurationInput.addEventListener('change', () => {
+      const raw = parseInt(calcDurationInput.value, 10);
+      const clamped = Math.min(48, Math.max(BASE_DURATION_MONTHS, Number.isFinite(raw) ? raw : BASE_DURATION_MONTHS));
+      calcDurationInput.value = clamped;
+      userOverrodeDuration = clamped > BASE_DURATION_MONTHS;
       updateCalculator();
     });
   }
@@ -1696,9 +1700,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const calcWhatsappBtn = document.getElementById('calcWhatsappBtn');
   if (calcWhatsappBtn) {
     calcWhatsappBtn.addEventListener('click', () => {
-      const area = calcAreaInput ? calcAreaInput.value : 1500;
-      const rate = calcRateInput ? calcRateInput.value : 2000;
-      const duration = calcDurationInput ? calcDurationInput.value : 6;
+      const { length, breadth, area } = getDimensionsAndArea();
+      const rate = calcRateInput ? calcRateInput.value : 2250;
+      const duration = Math.max(BASE_DURATION_MONTHS, parseInt(calcDurationInput?.value, 10) || BASE_DURATION_MONTHS);
       const totalCost = Math.round(Number(area) * Number(rate));
       const totalCostStr = '₹' + totalCost.toLocaleString('en-IN');
       const waText =
@@ -1706,7 +1710,7 @@ document.addEventListener('DOMContentLoaded', () => {
         `I generated a Construction Cost Estimate on your website:\n` +
         `• Structure: ${currentType}\n` +
         `• Category: ${currentCategory} (₹${Number(rate).toLocaleString('en-IN')} / sq.ft)\n` +
-        `• Area: ${Number(area).toLocaleString('en-IN')} sq. ft.\n` +
+        `• Dimensions & Area: ${length} ft × ${breadth} ft = ${Number(area).toLocaleString('en-IN')} sq. ft.\n` +
         `• Estimated Investment: ${totalCostStr}\n` +
         `• Estimated Duration: ${duration} Months\n\n` +
         `Please share next steps for a consultation and site assessment.`;
@@ -1717,9 +1721,9 @@ document.addEventListener('DOMContentLoaded', () => {
   if (calcRequestQuoteBtn) {
     calcRequestQuoteBtn.addEventListener('click', () => {
       closeCalculator();
-      const area = calcAreaInput ? calcAreaInput.value : 1500;
-      const rate = calcRateInput ? calcRateInput.value : 2000;
-      const duration = calcDurationInput ? calcDurationInput.value : 6;
+      const { length, breadth, area } = getDimensionsAndArea();
+      const rate = calcRateInput ? calcRateInput.value : 2250;
+      const duration = Math.max(BASE_DURATION_MONTHS, parseInt(calcDurationInput?.value, 10) || BASE_DURATION_MONTHS);
       const totalCostStr = '₹' + (Number(area) * Number(rate)).toLocaleString('en-IN');
 
       const serviceSelect = document.getElementById('service');
@@ -1727,7 +1731,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       const messageText = document.getElementById('message');
       if (messageText) {
-        messageText.value = `Construction Cost Estimate Enquiry:\n• Structure: ${currentType}\n• Category: ${currentCategory} (₹${Number(rate).toLocaleString('en-IN')}/sq.ft)\n• Area: ${Number(area).toLocaleString('en-IN')} sq. ft.\n• Est. Total: ${totalCostStr}\n• Timeline: ${duration} Months\n\nPlease contact me with a detailed architectural and construction quotation.`;
+        messageText.value = `Construction Cost Estimate Enquiry:\n• Structure: ${currentType}\n• Category: ${currentCategory} (₹${Number(rate).toLocaleString('en-IN')}/sq.ft)\n• Dimensions & Area: ${length} ft × ${breadth} ft (${Number(area).toLocaleString('en-IN')} sq. ft.)\n• Est. Total: ${totalCostStr}\n• Timeline: ${duration} Months\n\nPlease contact me with a detailed architectural and construction quotation.`;
       }
 
       scrollToTarget('#contact');
@@ -1736,9 +1740,9 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (downloadEstimateBtn) {
     downloadEstimateBtn.addEventListener('click', () => {
-      const area = calcAreaInput ? calcAreaInput.value : 1500;
-      const rate = calcRateInput ? calcRateInput.value : 2000;
-      const duration = calcDurationInput ? calcDurationInput.value : 6;
+      const { length, breadth, area } = getDimensionsAndArea();
+      const rate = calcRateInput ? calcRateInput.value : 2250;
+      const duration = Math.max(BASE_DURATION_MONTHS, parseInt(calcDurationInput?.value, 10) || BASE_DURATION_MONTHS);
       const totalCost = Number(area) * Number(rate);
       const totalCostStr = '₹' + totalCost.toLocaleString('en-IN');
       const costWords = numberToIndianWords(totalCost);
@@ -1789,12 +1793,13 @@ document.addEventListener('DOMContentLoaded', () => {
             </div>
             <div class="doc-title-block">
               <h2>PRELIMINARY CONSTRUCTION ESTIMATE SHEET</h2>
-              <p>Customized investment benchmark for residential construction</p>
+              <p>Customized investment benchmark for construction in Krishnagiri</p>
             </div>
             <table class="table">
               <tr><th>Project Parameter</th><th>Client Specification &amp; Selected Benchmark</th></tr>
               <tr><td>Architecture Structure Type</td><td><strong>${currentType}</strong></td></tr>
               <tr><td>Material Specification Level</td><td><strong>${currentCategory} Specification</strong></td></tr>
+              <tr><td>Dimensions (Length × Breadth)</td><td><strong>${length} ft × ${breadth} ft</strong></td></tr>
               <tr><td>Total Built-Up Area</td><td><strong>${Number(area).toLocaleString('en-IN')} Square Feet (sq. ft.)</strong></td></tr>
               <tr><td>Construction Rate per Sq. Ft.</td><td><strong>₹${Number(rate).toLocaleString('en-IN')} / sq. ft.</strong></td></tr>
               <tr><td>Projected Completion Duration</td><td><strong>${duration} Months</strong> (Indicative Timeline)</td></tr>

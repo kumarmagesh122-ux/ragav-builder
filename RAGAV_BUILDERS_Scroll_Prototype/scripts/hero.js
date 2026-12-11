@@ -11,6 +11,7 @@
   function initHeroModule() {
     const openingContainer = document.getElementById('openingCinema');
     const heroSection = document.getElementById('hero');
+    const heroStage = heroSection ? heroSection.querySelector('.rb-hero__stage') : null;
     const heroVideo = document.getElementById('heroBgVideo');
     const heroCanvas = document.getElementById('heroScrubCanvas');
     if (!heroSection || !heroVideo) return;
@@ -74,6 +75,10 @@
 
     function updateProgressUi(progress) {
       progressHost.style.setProperty('--rb-hero-progress', progress.toFixed(4));
+      if (heroStage) {
+        heroStage.classList.toggle('is-intro-silver', progress < 0.08);
+      }
+      heroVideo.classList.toggle('is-scrub-started', progress > 0.008);
     }
 
     function getSafeDuration() {
@@ -248,6 +253,7 @@
       if (heroVideo.readyState >= 2) {
         setFallbackActive(false);
         heroVideo.classList.add('is-ready');
+        heroVideo.classList.toggle('is-scrub-started', targetProgress > 0.008);
         captureCurrentFrameToCache();
       }
       if (canSeekVideo() && targetProgress > 0) {

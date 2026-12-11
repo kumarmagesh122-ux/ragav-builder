@@ -117,6 +117,11 @@
   opacity: 1;
 }
 
+.rb-hero__stage.is-intro-silver .rb-hero__video,
+.rb-hero__stage.is-intro-silver .rb-hero__canvas {
+  filter: grayscale(1) contrast(1.04);
+}
+
 .rb-hero__video {
   position: absolute;
   inset: 0;
@@ -126,11 +131,11 @@
   object-fit: cover;
   object-position: center;
   opacity: 0;
-  transition: opacity 0.24s ease;
+  transition: opacity 0.24s ease, filter 0.35s ease;
   will-change: opacity;
 }
 
-.rb-hero__video.is-ready {
+.rb-hero__video.is-ready.is-scrub-started {
   opacity: 1;
 }
 
