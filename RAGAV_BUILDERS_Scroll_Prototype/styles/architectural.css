@@ -316,13 +316,7 @@ button {
 }
 
 .brand-watermark--footer {
-  top: 50%;
-  right: 4%;
-  width: clamp(240px, 32vw, 440px);
-  transform: translateY(-50%);
-  opacity: 0.045;
-  mix-blend-mode: normal;
-  filter: grayscale(1) contrast(1.10) brightness(1.12);
+  display: none;
 }
 
 .brand-watermark--svc-modal {
@@ -3583,7 +3577,7 @@ html.lenis body {
 
 .rb-ft-main > .rb-ft-container {
   position: relative;
-  z-index: 2;
+  z-index: 3;
 }
 
 .rb-ft-grid {

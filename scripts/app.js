@@ -9,9 +9,10 @@ const RB_LOGO_DATA_URI = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponen
 window.handleLogoError = function handleLogoError(img) {
   if (!img) return;
   const fallbacks = [
-    'assets/ragav-builders-chrome-logo.webp',
-    'images/ragav-builders-logo.png',
-    'assets/ragav-builders-logo.svg',
+    'assets/ragav-builders-chrome-logo.webp?v=20261216',
+    'assets/ragav-builders-chrome-logo.png?v=20261216',
+    'images/ragav-builders-chrome-logo.png?v=20261216',
+    'assets/ragav-builders-logo.svg?v=20261216',
     RB_LOGO_DATA_URI
   ];
   const current = img.getAttribute('src') || '';
