@@ -23,3 +23,36 @@ yarn-debug.log*
 *.suo
 *.ntvs*
 *.njsproj
+
+# Local agent, tooling, and scratch files
+.agent/
+.agents/
+.gemini/
+.gsd/
+.npm/
+/adapters/
+/utils/
+/GSD-STYLE.md
+/PROJECT_RULES.md
+/README.txt
+/VERSION
+/middleware.ts
+/model_capabilities.yaml
+/extract_frames.html
+/extract_frames.js
+/extract_frames.py
+/video-contact-sheet.html
+WhatsApp Image *.jpeg
+/scripts/search_repo.*
+/scripts/setup_search.*
+/scripts/validate-*
+/images/footer-architectural-watermark.svg
+/assets/Ragav Builders Chrome Logo.png
+/assets/logo.jpg
+/assets/logo.png
+/assets/ragav-builders-logo.jpg
+/assets/ragav-builders-logo.png
+/assets/ragav-builders-official-card.jpg
+/assets/ragav_builders_animated_outro_v2(1).mp4
+/assets/ragav_builders_animated_outro_v2.mp4
+/assets/waterproofing-roof-coating-pexels-2887457.mp4
