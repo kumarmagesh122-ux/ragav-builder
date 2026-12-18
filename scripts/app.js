@@ -137,6 +137,7 @@ document.addEventListener('DOMContentLoaded', () => {
      ======================================================================== */
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const hasGSAP = typeof window.gsap !== 'undefined' && typeof window.ScrollTrigger !== 'undefined';
+  let hasOpeningScrollTrigger = false;
 
   if (!prefersReducedMotion && hasGSAP) {
     window.gsap.registerPlugin(window.ScrollTrigger);
@@ -144,7 +145,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     if (typeof window.Lenis !== 'undefined') {
       lenisInstance = new window.Lenis({
-        duration: 1.15,
+        duration: 0.85,
         easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
         smoothWheel: true,
         touchMultiplier: 1.35,
@@ -186,6 +187,7 @@ document.addEventListener('DOMContentLoaded', () => {
     /* 00. Shared Scroll-Synchronized Video Across Hero + About (top top -> bottom bottom) */
     const openingEl = document.getElementById('openingCinema') || document.getElementById('hero');
     if (openingEl) {
+      hasOpeningScrollTrigger = true;
       const pushHeroProgress = (val) => {
         if (
           window.__rbHeroVideoCtrl &&
@@ -200,7 +202,7 @@ document.addEventListener('DOMContentLoaded', () => {
           trigger: openingEl,
           start: 'top top',
           end: 'bottom bottom',
-          scrub: 0.08,
+          scrub: true,
           invalidateOnRefresh: true,
           onUpdate: (self) => pushHeroProgress(self.progress),
           onLeave: () => pushHeroProgress(1),
@@ -208,12 +210,12 @@ document.addEventListener('DOMContentLoaded', () => {
         }
       });
 
-      /* Keep Hero solid through initial scroll, soften as About enters, deepen vignette at final transition */
+      /* Keep Hero crisp at load, smoothly exit before About enters, deepen vignette at final transition */
       openingTl
         .to('.rb-hero__stage', { scale: 1.04, ease: 'none', duration: 1 }, 0)
-        .to('.rb-hero__controls-dock', { y: -22, opacity: 0, ease: 'power1.inOut', duration: 0.18 }, 0.24)
-        .to('.rb-hero__copy', { y: -28, opacity: 0.1, ease: 'power1.inOut', duration: 0.2 }, 0.26)
-        .to('.rb-hero__transition-vignette', { opacity: 0.42, ease: 'none', duration: 0.22 }, 0.78);
+        .to('.rb-hero__controls-dock', { y: -20, opacity: 0, ease: 'power1.out', duration: 0.16 }, 0.14)
+        .to('.rb-hero__copy', { y: -28, opacity: 0, ease: 'power1.out', duration: 0.18 }, 0.16)
+        .to('.rb-hero__transition-vignette', { opacity: 0.45, ease: 'none', duration: 0.22 }, 0.78);
     }
 
     /* 01. About — Entrance Choreography Over Live Video Stage */
@@ -498,7 +500,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     const heroFallbackEl = document.getElementById('openingCinema') || document.getElementById('hero');
-    if (heroFallbackEl && !prefersReducedMotion) {
+    if (heroFallbackEl && !prefersReducedMotion && !hasOpeningScrollTrigger) {
       let heroFallbackTicking = false;
       window.addEventListener(
         'scroll',

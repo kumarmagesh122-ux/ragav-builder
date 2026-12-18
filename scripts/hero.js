@@ -1,17 +1,19 @@
 /* ==========================================================================
    RAGAV BUILDERS — SCROLL-SCRUBBED CINEMATIC HERO CONTROLLER
    Inspected source asset: assets/bgvideo_clean.mp4 (1280x720, 20.125s, 24fps,
-   483 frames, 3 keyframes). Strictly paused at frame 0 on load — driven 100%
-   by visitor scroll progress with bidirectional RAF-coalesced seeking,
-   ImageBitmap frame-cache bridging for sparse-GOP reverse smoothness, and
-   complete listener/bitmap cleanup.
+   483 all-intra keyframes, muted +faststart). Strictly paused at frame 0 on load —
+   driven 100% by visitor scroll progress with bidirectional RAF-coalesced seeking,
+   ultra-smooth damping, ImageBitmap fallback, and full cleanup.
    ========================================================================== */
 
 (() => {
   function initHeroModule() {
     const openingContainer = document.getElementById('openingCinema');
     const heroSection = document.getElementById('hero');
-    const heroStage = heroSection ? heroSection.querySelector('.rb-hero__stage') : null;
+    const heroStage =
+      (openingContainer && openingContainer.querySelector('.rb-hero__stage')) ||
+      (heroSection && heroSection.querySelector('.rb-hero__stage')) ||
+      document.querySelector('.rb-hero__stage');
     const heroVideo = document.getElementById('heroBgVideo');
     const heroCanvas = document.getElementById('heroScrubCanvas');
     if (!heroSection || !heroVideo) return;
@@ -30,12 +32,12 @@
     const isLowDataMode = Boolean(connection && connection.saveData);
     const effectiveNet = connection && connection.effectiveType ? String(connection.effectiveType) : '';
 
-    const SEEK_WATCHDOG_MS = 160;
-    const DAMPING_DESKTOP = 0.34;
-    const DAMPING_MOBILE = 0.42;
-    const PROGRESS_SNAP_EPSILON = 0.0008;
-    const TIME_EPSILON_DESKTOP = 0.018;
-    const TIME_EPSILON_MOBILE = 0.055;
+    const SEEK_WATCHDOG_MS = 95;
+    const DAMPING_DESKTOP = 0.42;
+    const DAMPING_MOBILE = 0.52;
+    const PROGRESS_SNAP_EPSILON = 0.001;
+    const TIME_EPSILON_DESKTOP = 0.016;
+    const TIME_EPSILON_MOBILE = 0.032;
     const MAX_END_OFFSET_SEC = 0.04;
     const FRAME_CACHE_BUCKETS = 120;
 
@@ -76,9 +78,9 @@
     function updateProgressUi(progress) {
       progressHost.style.setProperty('--rb-hero-progress', progress.toFixed(4));
       if (heroStage) {
-        heroStage.classList.toggle('is-intro-silver', progress < 0.08);
+        heroStage.classList.toggle('is-intro-silver', progress < 0.05);
       }
-      heroVideo.classList.toggle('is-scrub-started', progress > 0.008);
+      heroVideo.classList.toggle('is-scrub-started', progress > 0.002);
     }
 
     function getSafeDuration() {
@@ -205,10 +207,11 @@
       if (isDestroyed || prefersReducedMotion || !canSeekVideo()) return;
 
       const safeDuration = getSafeDuration();
-      const damping = isMobileViewport ? DAMPING_MOBILE : DAMPING_DESKTOP;
+      const baseDamping = isMobileViewport ? DAMPING_MOBILE : DAMPING_DESKTOP;
       const timeEpsilon = isMobileViewport ? TIME_EPSILON_MOBILE : TIME_EPSILON_DESKTOP;
 
       const deltaProgress = targetProgress - smoothedProgress;
+      const damping = Math.abs(deltaProgress) > 0.12 ? Math.max(baseDamping, 0.65) : baseDamping;
       smoothedProgress += deltaProgress * damping;
 
       if (Math.abs(targetProgress - smoothedProgress) <= PROGRESS_SNAP_EPSILON) {
@@ -221,7 +224,7 @@
 
       if (!isSeeking && actualDiff > timeEpsilon && (lastRequestedSeekTime < 0 || pendingDiff > timeEpsilon * 0.5)) {
         performSeek(desiredTime);
-      } else if (isSeeking && performance.now() - seekStartedAt > 42) {
+      } else if (isSeeking && performance.now() - seekStartedAt > 115) {
         drawNearestCachedFrame(smoothedProgress);
       }
 
@@ -253,7 +256,7 @@
       if (heroVideo.readyState >= 2) {
         setFallbackActive(false);
         heroVideo.classList.add('is-ready');
-        heroVideo.classList.toggle('is-scrub-started', targetProgress > 0.008);
+        heroVideo.classList.toggle('is-scrub-started', targetProgress > 0.002);
         captureCurrentFrameToCache();
       }
       if (canSeekVideo() && targetProgress > 0) {
@@ -283,6 +286,7 @@
     heroVideo.addEventListener('loadedmetadata', markVideoReady, listenOpts);
     heroVideo.addEventListener('loadeddata', markVideoReady, listenOpts);
     heroVideo.addEventListener('canplay', markVideoReady, listenOpts);
+    heroVideo.addEventListener('canplaythrough', markVideoReady, listenOpts);
 
     heroVideo.addEventListener(
       'seeked',
